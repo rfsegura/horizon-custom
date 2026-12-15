@@ -1,0 +1,34 @@
+{% doc %}
+  The theme-settings logo, linking home, at the top centre of the catalog navigation bars.
+  Sized by the theme's "Logo height" settings. Renders nothing when no logo is set.
+{% enddoc %}
+
+{%- if settings.logo != blank -%}
+  {%- assign logo_pixel_height = settings.logo_height | times: 2 -%}
+  <a
+    href="{{ routes.root_url }}"
+    class="catalog-logo"
+    style="--logo-height: {{ settings.logo_height }}px; --logo-height-mobile: {{ settings.logo_height_mobile }}px;"
+  >
+    {{ settings.logo | image_url: height: logo_pixel_height | image_tag: loading: 'eager', alt: shop.name }}
+  </a>
+{%- endif -%}
+
+{% stylesheet %}
+  .catalog-logo {
+    justify-self: center;
+    display: block;
+  }
+
+  .catalog-logo img {
+    display: block;
+    width: auto;
+    height: var(--logo-height);
+  }
+
+  @media screen and (max-width: 749px) {
+    .catalog-logo img {
+      height: var(--logo-height-mobile);
+    }
+  }
+{% endstylesheet %}

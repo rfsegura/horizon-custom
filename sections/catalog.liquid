@@ -26,6 +26,8 @@
   data-sub-logic="{{ section.settings.sub_logic }}"
 >
   <header class="catalog__bar">
+    {% render 'catalog-logo' %}
+
     <button
       type="button"
       class="catalog__btn button-unstyled"
@@ -201,7 +203,13 @@
     text-decoration: none;
   }
 
-  .catalog__bar > .catalog__btn:first-child {
+  /* The logo has its own centred row above the buttons and filters. */
+  .catalog__bar > .catalog-logo {
+    grid-column: 1 / -1;
+    margin-bottom: 16px;
+  }
+
+  .catalog__bar > [data-menu] {
     justify-self: start;
   }
 
